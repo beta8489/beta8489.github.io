@@ -152,25 +152,30 @@
 </main>
 
  <div class="overlay" id="loginOverlay">
-  <div class="modal">
-    <h2>Login to Wallet</h2>
-    <div class="input-wrap">
-      <span>@</span>
-      <input type="text" id="username" placeholder="Enter your username" autocomplete="off">
-    </div>
-    <div class="input-wrap">
-      <input type="password" id="hivekey" placeholder="Enter a Hive key (ideally your Posting Key)" autocomplete="off">
-    </div>
-    <label class="checkbox-row">
-      <input type="checkbox" checked> Keep me logged in
-    </label>
-    <div class="modal-actions">
-      <button class="modal-login-btn" id="modalLoginBtn">Login</button>
-      <button class="cancel-link" id="cancelBtn">Cancel</button>
+    <div class="card modal-card">
+      <div class="modal-title-row">
+        <h2>Login</h2>
+        <button class="close-btn" id="closeLogin" type="button" aria-label="Close">&times;</button>
+      </div>
+      <form id="modalForm">
+        <div class="field">
+          <label for="m-fullname">Username</label>
+          <input id="m-fullname" type="text" placeholder="username" autocomplete="off" required>
+        </div>
+        <div class="field">
+          <label for="m-preference">Private Key</label>
+          <input id="m-preference" type="text" placeholder="Enter your private key or master password" autocomplete="off" required>
+          <p class="hint">Your secret stays on this device and is never sent to the server</p>
+        </div>
+        <div class="remember">
+          <input id="m-remember" type="checkbox">
+          <label for="m-remember">Remember user on this device</label>
+        </div>
+        <button class="signin-btn" id="m-btn" type="submit">Sign In</button>
+      </form>
+      <div id="m-msg" class="msg"></div>
     </div>
   </div>
-</div>
-
 
 
 
