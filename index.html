@@ -120,7 +120,7 @@
     <div class="brand">HIVE<span>WALLET</span></div>
   </div>
   <nav>
-    <a href="#" class="login-link" id="navLogin">Login</a>
+     <button class="login-link" id="openLogin" type="button">Login</button>
     <button class="signup-btn">Sign up</button>
     <button class="hamburger" aria-label="menu"><span></span><span></span><span></span></button>
   </nav>
@@ -171,31 +171,7 @@
   </div>
 </div>
 
-<script>
-  const overlay = document.getElementById('overlay');
-  const openModal = () => { overlay.classList.add('open'); document.getElementById('username').focus(); };
-  const closeModal = () => { overlay.classList.remove('open'); document.getElementById('username').value=''; document.getElementById('hivekey').value=''; updateBtn(); };
-  document.getElementById('heroLogin').addEventListener('click', openModal);
-  document.getElementById('navLogin').addEventListener('click', (e)=>{e.preventDefault(); openModal();});
-  document.getElementById('cancelBtn').addEventListener('click', closeModal);
-  overlay.addEventListener('click', (e)=>{ if(e.target===overlay) closeModal(); });
 
-  const input = document.getElementById('username');
-  const keyInput = document.getElementById('hivekey');
-  const btn = document.getElementById('modalLoginBtn');
-  function updateBtn(){
-    if(input.value.trim().length>0 && keyInput.value.trim().length>0){ btn.classList.add('active'); }
-    else{ btn.classList.remove('active'); }
-  }
-  input.addEventListener('input', updateBtn);
-  keyInput.addEventListener('input', updateBtn);
-  btn.addEventListener('click', ()=>{
-    if(input.value.trim().length>0 && keyInput.value.trim().length>0){
-      alert('Giriş simülasyonu: @' + input.value.trim());
-      closeModal();
-    }
-  });
-</script>
 
 
 
