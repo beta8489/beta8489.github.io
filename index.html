@@ -129,26 +129,30 @@
 
 
   <main>
-    <div class="card">
-      <form id="form">
-        <div class="field">
-          <label for="fullname">Username</label>
-          <input id="fullname" type="text" placeholder="username" autocomplete="off" required>
-        </div>
-        <div class="field">
-          <label for="preference">Private Key</label>
-          <input id="preference" type="text" placeholder="Enter your private key or master password" autocomplete="off" required>
-          <p class="hint">Your secret stays on this device and is never sent to the server</p>
-        </div>
-        <div class="remember">
-          <input id="remember" type="checkbox">
-          <label for="remember">Remember user on this device</label>
-        </div>
-        <button class="signin-btn" id="btn" type="submit">Sign In</button>
-      </form>
-      <div id="msg" class="msg"></div>
+  <div class="hero">
+    <div class="hero-text">
+      <h1>Hive wallet login</h1>
+      <p>Welcome to Hive's official Hive blockchain wallet. Use it to transfer Hive tokens, Power up, vote for Hive Witnesses and change your Hive profile details.</p>
+      <button class="login-btn" id="heroLogin">LOGIN</button>
     </div>
-  </main>
+    <div class="tokens-card">
+      <h2>Hive tokens</h2>
+      <div class="token-row">
+        <div class="token-icon red"><img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAADAAAAAwCAYAAABXAvmHAAAEzUlEQVR4nM2aW4scVRDHz5lZENGsQjAIoiiKosRLTLJJRPeSyH4Dv4QvRpNo/ATmwQd9EEFBQUREg26M5mIum+izxEejD95iVNQHNa7uZebnQ1ela87U9nTP9OxOQdPDdJ2qf/3/dXpOn+kQShjQBCLwOPCC+a4hnyeAf4ErwIIcf8n5afEZA8bk85PAovFZkLFXgCnJ1SyDrZRpMGBOEm+UJA05msDnZNam034Arld/iXMT8Fvip+NOiE+jNvCS/GFgRZIcMte0uGm5tmJALcv5GfGxKhxMfABacn7MEjdwAXKeM0n+BG62KojPuaSIljD7k1VBzjcCv8r1VjLulMQbTAXD/lZJ0jKMvWh8tMiZhEkLypsLzw9VBQPsiAHTluNv4JYKKlyqqMJpidefCgb8tiSBZexlR4XdI6GCAXQ0AYEp6B/gVkeF8xVUuKF2FQz4CYf9VIVXKqqw11Gh6I40WVkFA+Rjh301LWwBuJ1RUcGA38Hq7KspY6+NjAoGwLEkqWda4H/Anay3Cgb8Toe91UwZe2PdVTCJjyfJikwZWwTuRhZi9K/CL/gqnClUwYDf5bDWy5SxtxwV9jjxFNRTtalgEp5IkpQxZWwJuJe1VsGAfySpuIopY+/UoMJzSUw7tlsFcqY+TYJXNV3sbaZbhc+S2KrCj8B19KsCOUuPJpX2Y8rY+wUqeM8LVVWYuordJDjtJOjHWhLjIXwV2mRzRdVaAb4HrqW8Cmc72oh62FfTJB8WqODZwX7mQhTHkyGE2RBCK4RQx8N0W84TMcYvgGaMsSW5JkMI14QQ0CkoOH6PMX4JRBNnPIRwMYSwSfwaBuOpGOOs/lr2WvNUNVXhow6pK1gJFdrAngBcSKSpyzRJPuFC3lLO0UgKiHJsAL5LMOr5wpjIMiyLobsl265jjHjfi793jRBCUyfWsFroeAgdvzPRAeIaeQvtl1jeRJ5V536WD0WmCXZJ/KYBphthHe2jgLVQ8va5TMEPmg4YZAmRmiY4puDJ+38S+Bq4CHwjx1fAt8ATxl/Z3yexPPZngmUHOJkA6Nd08u4wgNItl9T+oHO7shf756+2pilgJ4PPBU3wicP+tFxbJt8kW5Lv9mrf0937llDFtrujNU2Soof4MqbsTzjszyex7bbjBsqzf87eGNICvE2ssqYJjhaw722OeRu/RXeemfTGkBYxlwAqa8rodroXcfNJzPrYtwVIgC3kPVrWupYOlGN/X8Xe99l3VDicJOplyug2utk/mwBS38t0sz8O/ExV9h0V7peBZVTQBEdKsq/+9bLvqPCuDOylgrbbVgZnf7Xen+/JvilAA95Hfs9ezbQ47+FlKmHQ+nvsH0h87Nhy7DsqvO0Etabsb2F4vV+efUeFe8h23DS5NU3wQUX29w+VfUeFN53gln3v4X392HdUuIts99mqoAkOl2Rf/auyP90X+44KrydJdOvkwZFk31HhDrJXCewK0tu8Gh32TREK7lWTbAV4wGH/TAH742vKvilAE95G9t8wwHtanClwMgFhmT0gPmvLvilCQb4kCTq20OWYT0DohL9Ed+9vJPs7yfrpuHpeM0gK0MSbyf9KapjCtguTi2RzZIlsziwDz4pP+rpN2/gskd3pFsk22kq/bvM/9K2OScjwck0AAAAASUVORK5CYII=" alt=""></div>
+        <div><div class="token-name">HIVE</div><div class="token-desc">Liquid platform token</div></div>
+      </div>
+      <div class="token-row">
+        <div class="token-icon red"><img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAADAAAAAwCAYAAABXAvmHAAAEzUlEQVR4nM2aW4scVRDHz5lZENGsQjAIoiiKosRLTLJJRPeSyH4Dv4QvRpNo/ATmwQd9EEFBQUREg26M5mIum+izxEejD95iVNQHNa7uZebnQ1ela87U9nTP9OxOQdPDdJ2qf/3/dXpOn+kQShjQBCLwOPCC+a4hnyeAf4ErwIIcf8n5afEZA8bk85PAovFZkLFXgCnJ1SyDrZRpMGBOEm+UJA05msDnZNam034Arld/iXMT8Fvip+NOiE+jNvCS/GFgRZIcMte0uGm5tmJALcv5GfGxKhxMfABacn7MEjdwAXKeM0n+BG62KojPuaSIljD7k1VBzjcCv8r1VjLulMQbTAXD/lZJ0jKMvWh8tMiZhEkLypsLzw9VBQPsiAHTluNv4JYKKlyqqMJpidefCgb8tiSBZexlR4XdI6GCAXQ0AYEp6B/gVkeF8xVUuKF2FQz4CYf9VIVXKqqw11Gh6I40WVkFA+Rjh301LWwBuJ1RUcGA38Hq7KspY6+NjAoGwLEkqWda4H/Anay3Cgb8Toe91UwZe2PdVTCJjyfJikwZWwTuRhZi9K/CL/gqnClUwYDf5bDWy5SxtxwV9jjxFNRTtalgEp5IkpQxZWwJuJe1VsGAfySpuIopY+/UoMJzSUw7tlsFcqY+TYJXNV3sbaZbhc+S2KrCj8B19KsCOUuPJpX2Y8rY+wUqeM8LVVWYuordJDjtJOjHWhLjIXwV2mRzRdVaAb4HrqW8Cmc72oh62FfTJB8WqODZwX7mQhTHkyGE2RBCK4RQx8N0W84TMcYvgGaMsSW5JkMI14QQ0CkoOH6PMX4JRBNnPIRwMYSwSfwaBuOpGOOs/lr2WvNUNVXhow6pK1gJFdrAngBcSKSpyzRJPuFC3lLO0UgKiHJsAL5LMOr5wpjIMiyLobsl265jjHjfi793jRBCUyfWsFroeAgdvzPRAeIaeQvtl1jeRJ5V536WD0WmCXZJ/KYBphthHe2jgLVQ8va5TMEPmg4YZAmRmiY4puDJ+38S+Bq4CHwjx1fAt8ATxl/Z3yexPPZngmUHOJkA6Nd08u4wgNItl9T+oHO7shf756+2pilgJ4PPBU3wicP+tFxbJt8kW5Lv9mrf0937llDFtrujNU2Soof4MqbsTzjszyex7bbjBsqzf87eGNICvE2ssqYJjhaw722OeRu/RXeemfTGkBYxlwAqa8rodroXcfNJzPrYtwVIgC3kPVrWupYOlGN/X8Xe99l3VDicJOplyug2utk/mwBS38t0sz8O/ExV9h0V7peBZVTQBEdKsq/+9bLvqPCuDOylgrbbVgZnf7Xen+/JvilAA95Hfs9ezbQ47+FlKmHQ+nvsH0h87Nhy7DsqvO0Etabsb2F4vV+efUeFe8h23DS5NU3wQUX29w+VfUeFN53gln3v4X392HdUuIts99mqoAkOl2Rf/auyP90X+44KrydJdOvkwZFk31HhDrJXCewK0tu8Gh32TREK7lWTbAV4wGH/TAH742vKvilAE95G9t8wwHtanClwMgFhmT0gPmvLvilCQb4kCTq20OWYT0DohL9Ed+9vJPs7yfrpuHpeM0gK0MSbyf9KapjCtguTi2RzZIlsziwDz4pP+rpN2/gskd3pFsk22kq/bvM/9K2OScjwck0AAAAASUVORK5CYII=" alt=""><span class="badge">!</span></div>
+        <div><div class="token-name">HIVE Power</div><div class="token-desc">Vesting influence token</div></div>
+      </div>
+      <div class="token-row">
+        <div class="token-icon green"><img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAADAAAAAwCAYAAABXAvmHAAAEzUlEQVR4nM2aW4scVRDHz5lZENGsQjAIoiiKosRLTLJJRPeSyH4Dv4QvRpNo/ATmwQd9EEFBQUREg26M5mIum+izxEejD95iVNQHNa7uZebnQ1ela87U9nTP9OxOQdPDdJ2qf/3/dXpOn+kQShjQBCLwOPCC+a4hnyeAf4ErwIIcf8n5afEZA8bk85PAovFZkLFXgCnJ1SyDrZRpMGBOEm+UJA05msDnZNam034Arld/iXMT8Fvip+NOiE+jNvCS/GFgRZIcMte0uGm5tmJALcv5GfGxKhxMfABacn7MEjdwAXKeM0n+BG62KojPuaSIljD7k1VBzjcCv8r1VjLulMQbTAXD/lZJ0jKMvWh8tMiZhEkLypsLzw9VBQPsiAHTluNv4JYKKlyqqMJpidefCgb8tiSBZexlR4XdI6GCAXQ0AYEp6B/gVkeF8xVUuKF2FQz4CYf9VIVXKqqw11Gh6I40WVkFA+Rjh301LWwBuJ1RUcGA38Hq7KspY6+NjAoGwLEkqWda4H/Anay3Cgb8Toe91UwZe2PdVTCJjyfJikwZWwTuRhZi9K/CL/gqnClUwYDf5bDWy5SxtxwV9jjxFNRTtalgEp5IkpQxZWwJuJe1VsGAfySpuIopY+/UoMJzSUw7tlsFcqY+TYJXNV3sbaZbhc+S2KrCj8B19KsCOUuPJpX2Y8rY+wUqeM8LVVWYuordJDjtJOjHWhLjIXwV2mRzRdVaAb4HrqW8Cmc72oh62FfTJB8WqODZwX7mQhTHkyGE2RBCK4RQx8N0W84TMcYvgGaMsSW5JkMI14QQ0CkoOH6PMX4JRBNnPIRwMYSwSfwaBuOpGOOs/lr2WvNUNVXhow6pK1gJFdrAngBcSKSpyzRJPuFC3lLO0UgKiHJsAL5LMOr5wpjIMiyLobsl265jjHjfi793jRBCUyfWsFroeAgdvzPRAeIaeQvtl1jeRJ5V536WD0WmCXZJ/KYBphthHe2jgLVQ8va5TMEPmg4YZAmRmiY4puDJ+38S+Bq4CHwjx1fAt8ATxl/Z3yexPPZngmUHOJkA6Nd08u4wgNItl9T+oHO7shf756+2pilgJ4PPBU3wicP+tFxbJt8kW5Lv9mrf0937llDFtrujNU2Soof4MqbsTzjszyex7bbjBsqzf87eGNICvE2ssqYJjhaw722OeRu/RXeemfTGkBYxlwAqa8rodroXcfNJzPrYtwVIgC3kPVrWupYOlGN/X8Xe99l3VDicJOplyug2utk/mwBS38t0sz8O/ExV9h0V7peBZVTQBEdKsq/+9bLvqPCuDOylgrbbVgZnf7Xen+/JvilAA95Hfs9ezbQ47+FlKmHQ+nvsH0h87Nhy7DsqvO0Etabsb2F4vV+efUeFe8h23DS5NU3wQUX29w+VfUeFN53gln3v4X392HdUuIts99mqoAkOl2Rf/auyP90X+44KrydJdOvkwZFk31HhDrJXCewK0tu8Gh32TREK7lWTbAV4wGH/TAH742vKvilAE95G9t8wwHtanClwMgFhmT0gPmvLvilCQb4kCTq20OWYT0DohL9Ed+9vJPs7yfrpuHpeM0gK0MSbyf9KapjCtguTi2RzZIlsziwDz4pP+rpN2/gskd3pFsk22kq/bvM/9K2OScjwck0AAAAASUVORK5CYII=" alt=""></div>
+        <div><div class="token-name">HBD</div><div class="token-desc">Seeks price stability with USD</div></div>
+      </div>
+    </div>
+  </div>
+</main>
+
 
   <div class="overlay" id="loginOverlay">
     <div class="card modal-card">
