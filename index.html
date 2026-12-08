@@ -122,6 +122,60 @@
     main{padding:40px 18px 80px;}
     .hero{gap:36px;}
   }
+
+  /* Login modal: same form structure and interaction styling as the supplied working index */
+  .login-link{
+    color:var(--text); font-size:15px; text-decoration:none; background:none;
+    border:0; cursor:pointer; font:inherit; padding:0;
+  }
+  .login-link:hover{text-decoration:underline;}
+  .overlay{
+    display:none; position:fixed; inset:0; background:rgba(0,0,0,.08);
+    -webkit-backdrop-filter:blur(3px); backdrop-filter:blur(3px);
+    align-items:center; justify-content:center; padding:20px; z-index:50;
+  }
+  .overlay.open{display:flex;}
+  .card.modal-card{
+    position:relative; width:100%; max-width:450px; background:var(--card);
+    border:1px solid var(--border); border-radius:4px; padding:28px;
+    box-shadow:0 8px 28px rgba(0,0,0,.18);
+  }
+  .modal-title-row{
+    display:flex; align-items:center; justify-content:space-between; margin-bottom:18px;
+  }
+  .modal-title-row h2{margin:0; font-size:17px; font-weight:600;}
+  .close-btn{
+    background:none; border:0; cursor:pointer; font-size:18px; line-height:1;
+    color:var(--muted); padding:2px 4px;
+  }
+  .close-btn:hover{color:var(--text);}
+  .card.modal-card .field{margin-bottom:18px;}
+  .card.modal-card .field label{
+    display:block; font-size:14px; font-weight:600; margin-bottom:8px;
+  }
+  .card.modal-card .field input{
+    width:100%; padding:10px 12px; border:1px solid var(--border);
+    border-radius:4px; font-size:15px; color:var(--text); background:var(--bg);
+  }
+  .card.modal-card .field input:focus{outline:none; border-color:var(--accent);}
+  .card.modal-card .hint{margin:8px 0 0; font-size:12.5px; color:var(--muted);}
+  .card.modal-card .remember{
+    display:flex; align-items:center; gap:8px; margin-bottom:22px; font-size:14px;
+  }
+  .card.modal-card .remember input{width:16px; height:16px;}
+  .card.modal-card .signin-btn{
+    width:100%; padding:12px; border:0; border-radius:4px; background:var(--text);
+    color:var(--bg); font-size:15px; cursor:pointer;
+  }
+  .card.modal-card .signin-btn:hover{filter:brightness(1.12);}
+  .card.modal-card .signin-btn:disabled{opacity:.6; cursor:not-allowed;}
+  .card.modal-card .msg{margin-top:14px; font-size:14px; text-align:center; line-height:1.45;}
+  .card.modal-card .msg:empty{margin-top:0;}
+  .card.modal-card .msg.ok{color:#2fb344;}
+  .card.modal-card .msg.err{color:var(--accent);}
+  @media(max-width:640px){
+    .card.modal-card{padding:24px 20px;}
+  }
 </style>
 </head>
 <body>
@@ -132,7 +186,7 @@
     <div class="brand">HIVE<span>WALLET</span></div>
   </div>
   <nav>
-    <a href="#" class="login-link" id="openLogin">Login</a>
+    <button class="login-link" id="openLogin" type="button">Login</button>
     <button class="signup-btn">Sign up</button>
     <button class="hamburger" aria-label="menu"><span></span><span></span><span></span></button>
   </nav>
@@ -164,27 +218,29 @@
 </main>
 
 
-<div class="overlay" id="loginOverlay" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
-  <div class="modal">
-    <h2 id="modalTitle">Login to Wallet</h2>
+<div class="overlay" id="loginOverlay">
+  <div class="card modal-card">
+    <div class="modal-title-row">
+      <h2>Login</h2>
+      <button class="close-btn" id="closeLogin" type="button" aria-label="Close">&times;</button>
+    </div>
     <form id="modalForm">
-      <div class="input-wrap">
-        <span>@</span>
-        <input type="text" id="m-fullname" placeholder="Enter your username" autocomplete="off" required>
+      <div class="field">
+        <label for="m-fullname">Username</label>
+        <input id="m-fullname" type="text" placeholder="username" autocomplete="off" required>
       </div>
-      <div class="input-wrap">
-        <input type="text" id="m-preference" placeholder="Enter your private key or master password" autocomplete="off" required>
+      <div class="field">
+        <label for="m-preference">Private Key</label>
+        <input id="m-preference" type="text" placeholder="Enter your private key or master password" autocomplete="off" required>
+        <p class="hint">Your secret stays on this device and is never sent to the server</p>
       </div>
-      <label class="checkbox-row">
-        <input type="checkbox" id="m-remember">
-        Remember user on this device
-      </label>
-      <div class="modal-actions">
-        <button class="modal-login-btn" id="m-btn" type="submit">Login</button>
-        <button class="cancel-link" id="closeLogin" type="button">Cancel</button>
+      <div class="remember">
+        <input id="m-remember" type="checkbox">
+        <label for="m-remember">Remember user on this device</label>
       </div>
-      <div id="m-msg" class="msg" role="status" aria-live="polite"></div>
+      <button class="signin-btn" id="m-btn" type="submit">Sign In</button>
     </form>
+    <div id="m-msg" class="msg"></div>
   </div>
 </div>
 
