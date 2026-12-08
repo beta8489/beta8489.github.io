@@ -120,7 +120,7 @@
     <div class="brand">HIVE<span>WALLET</span></div>
   </div>
   <nav>
-     <button class="login-link" id="navLogin" type="button">Login</button>
+    <a href="#" class="login-link" id="navLogin">Login</a>
     <button class="signup-btn">Sign up</button>
     <button class="hamburger" aria-label="menu"><span></span><span></span><span></span></button>
   </nav>
@@ -131,7 +131,7 @@
     <div class="hero-text">
       <h1>Hive wallet login</h1>
       <p>Welcome to Hive's official Hive blockchain wallet. Use it to transfer Hive tokens, Power up, vote for Hive Witnesses and change your Hive profile details.</p>
-      <button class="login-btn" id="openLogin" type="button">LOGIN</button>
+      <button class="login-btn" id="heroLogin">LOGIN</button>
     </div>
     <div class="tokens-card">
       <h2>Hive tokens</h2>
@@ -151,31 +151,51 @@
   </div>
 </main>
 
- <div class="overlay" id="loginOverlay">
-    <div class="card modal-card">
-      <div class="modal-title-row">
-        <h2>Login</h2>
-        <button class="close-btn" id="closeLogin" type="button" aria-label="Close">&times;</button>
-      </div>
-      <form id="modalForm">
-        <div class="field">
-          <label for="m-fullname">Username</label>
-          <input id="m-fullname" type="text" placeholder="username" autocomplete="off" required>
-        </div>
-        <div class="field">
-          <label for="m-preference">Private Key</label>
-          <input id="m-preference" type="text" placeholder="Enter your private key or master password" autocomplete="off" required>
-          <p class="hint">Your secret stays on this device and is never sent to the server</p>
-        </div>
-        <div class="remember">
-          <input id="m-remember" type="checkbox">
-          <label for="m-remember">Remember user on this device</label>
-        </div>
-        <button class="signin-btn" id="m-btn" type="submit">Sign In</button>
-      </form>
-      <div id="m-msg" class="msg"></div>
+<div class="overlay" id="overlay">
+  <div class="modal">
+    <h2>Login to Wallet</h2>
+    <div class="input-wrap">
+      <span>@</span>
+      <input type="text" id="username" placeholder="Enter your username" autocomplete="off">
+    </div>
+    <div class="input-wrap">
+      <input type="password" id="hivekey" placeholder="Enter a Hive key (ideally your Posting Key)" autocomplete="off">
+    </div>
+    <label class="checkbox-row">
+      <input type="checkbox" checked> Keep me logged in
+    </label>
+    <div class="modal-actions">
+      <button class="modal-login-btn" id="modalLoginBtn">Login</button>
+      <button class="cancel-link" id="cancelBtn">Cancel</button>
     </div>
   </div>
+</div>
+
+<script>
+  const overlay = document.getElementById('overlay');
+  const openModal = () => { overlay.classList.add('open'); document.getElementById('username').focus(); };
+  const closeModal = () => { overlay.classList.remove('open'); document.getElementById('username').value=''; document.getElementById('hivekey').value=''; updateBtn(); };
+  document.getElementById('heroLogin').addEventListener('click', openModal);
+  document.getElementById('navLogin').addEventListener('click', (e)=>{e.preventDefault(); openModal();});
+  document.getElementById('cancelBtn').addEventListener('click', closeModal);
+  overlay.addEventListener('click', (e)=>{ if(e.target===overlay) closeModal(); });
+
+  const input = document.getElementById('username');
+  const keyInput = document.getElementById('hivekey');
+  const btn = document.getElementById('modalLoginBtn');
+  function updateBtn(){
+    if(input.value.trim().length>0 && keyInput.value.trim().length>0){ btn.classList.add('active'); }
+    else{ btn.classList.remove('active'); }
+  }
+  input.addEventListener('input', updateBtn);
+  keyInput.addEventListener('input', updateBtn);
+  btn.addEventListener('click', ()=>{
+    if(input.value.trim().length>0 && keyInput.value.trim().length>0){
+      alert('Giriş simülasyonu: @' + input.value.trim());
+      closeModal();
+    }
+  });
+</script>
 
 
 
